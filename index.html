@@ -376,7 +376,31 @@ const computer = hotGroup('computer', 0, 1.56, -3.55, () => zoomIn());
 const SILVER = 0xc8cbd0;
 box(0.4, 0.02, 0.25, SILVER, -0.75, 0.01, 0, computer); box(0.08, 0.45, 0.05, SILVER, -0.75, 0.25, -0.02, computer);
 box(1.6, 0.95, 0.05, SILVER, -0.75, 0.85, 0, computer); // HP
-plane(1.52, 0.87, glow(0xffffff, { map: mainTex }), -0.75, 0.85, 0.026, computer);
+const mainScreen = plane(1.52, 0.87, glow(0xffffff, { map: mainTex }), -0.75, 0.85, 0.026, computer);
+// Screensaver: left alone for a while, the monitor bounces my name around like an old CRT
+const saver = (() => {
+  const cv = document.createElement('canvas'); cv.width = 128; cv.height = 72;
+  const g = cv.getContext('2d'), map = new THREE.CanvasTexture(cv);
+  map.magFilter = map.minFilter = THREE.NearestFilter; map.colorSpace = THREE.SRGBColorSpace;
+  const COLS = ['#9be15d', '#f2c14e', '#7fb7be', '#ff8fab', '#c3a6ff'];
+  let x = 20, y = 24, vx = 16, vy = 11, col = 0, on = false, last = 0, idle = performance.now();
+  g.font = 'bold 13px monospace'; const W = g.measureText('Arna').width + 9, H = 13; // +9 leaves room for the small "os"
+  addEventListener('pointermove', () => idle = performance.now()); addEventListener('pointerdown', () => idle = performance.now());
+  addEventListener('keydown', () => idle = performance.now()); addEventListener('wheel', () => idle = performance.now());
+  return (now) => {
+    const want = !inOS && !tween && now - idle > 15000;
+    if (want !== on) { on = want; mainScreen.material.map = on ? map : mainTex; last = now; }
+    if (!on) return;
+    const dt = Math.min((now - last) / 1000, 0.1); last = now;
+    x += vx * dt; y += vy * dt;
+    if (x < 0 || x + W > 128) { vx = -vx; x = Math.max(0, Math.min(128 - W, x)); col = (col + 1) % COLS.length; }
+    if (y < H || y > 72 - 2) { vy = -vy; y = Math.max(H, Math.min(70, y)); col = (col + 1) % COLS.length; }
+    g.fillStyle = '#2f3438'; g.fillRect(0, 0, 128, 72);
+    g.fillStyle = COLS[col]; g.font = 'bold 13px monospace'; g.fillText('Arna', x | 0, y | 0);
+    g.font = 'bold 6px monospace'; g.fillText('os', (x + W - 9) | 0, (y - 7) | 0);
+    map.needsUpdate = true;
+  };
+})();
 box(0.3, 0.02, 0.2, 0x111111, 0.65, 0.01, -0.05, computer); box(0.06, 0.3, 0.04, 0x111111, 0.65, 0.16, -0.06, computer);
 box(1.1, 0.66, 0.04, 0x111111, 0.65, 0.62, -0.05, computer); // Samsung
 plane(1.04, 0.6, glow(0xffffff, { map: codeTex }), 0.65, 0.62, -0.029, computer);
@@ -1087,6 +1111,7 @@ renderer.setAnimationLoop(() => {
   if ((now / 120 | 0) !== drawRgb.f) { drawRgb.f = now / 120 | 0; drawRgb(t * 60); }
   chair.rotation.y += (chairSpin - chair.rotation.y) * 0.06;
   steam.forEach((m, i) => { const k = (t * 0.35 + i / 3) % 1; m.position.set(0.38 + Math.sin(k * 6 + i) * 0.03, 1.7 + k * 0.32, -3.32); m.material.opacity = 0.32 * (1 - k); });
+  saver(now);
   if (rain.visible) { rainFar.material.map.offset.y = (t * 0.55) % 1; rainNear.material.map.offset.y = (t * 1.05) % 1; }
   for (const g of hot) {
     const ud = g.userData; ud.lift = (ud.lift || 0) + ((g === hovered && !ud.fixed ? 0.02 : 0) - (ud.lift || 0)) * 0.12; // eases up, settles back
