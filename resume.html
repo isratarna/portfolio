@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Israt Jahan Arna — Résumé</title>
+<!-- Edit this file, then regenerate resume.pdf: open it in Chrome/Edge > Print > Save as PDF, A4, headers and footers off. -->
+<style>
+  @page { size: A4; margin: 12mm 14mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 10pt/1.38 "Segoe UI", Calibri, Arial, sans-serif; color: #1d1d1f; }
+  h1 { font-size: 21pt; margin: 0; letter-spacing: .3px; }
+  .tag { color: #b5531a; font-weight: 600; margin: 1px 0 4px; }
+  .contact { font-size: 9.2pt; color: #444; }
+  .contact a { color: #444; text-decoration: none; }
+  h2 { font-size: 10.5pt; text-transform: uppercase; letter-spacing: 1.2px; color: #b5531a; border-bottom: 1.2px solid #e2c6b3; padding-bottom: 2px; margin: 10px 0 5px; }
+  .row { display: flex; justify-content: space-between; gap: 12px; }
+  .row b { font-weight: 650; }
+  .muted { color: #666; font-size: 9.2pt; }
+  ul { margin: 2px 0 6px; padding-left: 16px; }
+  li { margin: 1px 0; }
+  .proj { margin-bottom: 6px; }
+  .proj a { color: #b5531a; text-decoration: none; font-size: 9pt; }
+  .skills div { margin: 1px 0; display: flex; }
+  .skills b { flex: 0 0 122px; }
+</style>
+</head>
+<body>
+  <h1>Israt Jahan Arna</h1>
+  <div class="tag">Applied Researcher &amp; Developer · I research a problem, then build the application that solves it</div>
+  <div class="contact">
+    <a href="mailto:isratjahanarna@gmail.com">isratjahanarna@gmail.com</a> ·
+    <a href="https://github.com/isratarna">github.com/isratarna</a> ·
+    <a href="https://www.linkedin.com/in/israt-arna-289b03371">linkedin.com/in/israt-arna-289b03371</a> ·
+    <a href="https://isratarna.github.io">isratarna.github.io</a> · Dhaka, Bangladesh
+  </div>
+
+  <h2>Education</h2>
+  <div class="row"><b>Ahsanullah University of Science and Technology (AUST)</b><span class="muted">Expected 2028</span></div>
+  <div>B.Sc. in Computer Science and Engineering, 3rd year</div>
+  <div class="row" style="margin-top:4px"><b>Viqarunnisa Noon School &amp; College</b><span class="muted">Dhaka</span></div>
+
+  <h2>Hackathons &amp; Achievements</h2>
+  <ul>
+    <li><b>2nd place</b>, CSE hackathon at AUST</li>
+    <li><b>3rd place</b>, CSE hackathon at AUST</li>
+    <li><b>Finalist</b>, BUP CSE Fest 2026 hackathon</li>
+    <li><b>NASA Space Apps Challenge 2026</b>, team Off The Binary: Kiln Watch (harmonised MODIS + VIIRS fire record)</li>
+  </ul>
+
+  <h2>Selected Research &amp; Projects</h2>
+  <div class="proj">
+    <div class="row"><b>Asol (আসল): verifying Bangladeshi government notices</b><a href="https://isratarna.github.io/asol-verify/">live · code</a></div>
+    <ul><li>Provenance checks against a witnessed transparency log, Bangla + English OCR and an offline QR verifier; built the AsolBench benchmark. Python, FastAPI, Tesseract, SQLite, React, Go.</li></ul>
+  </div>
+  <div class="proj">
+    <div class="row"><b>Kiln Watch: one consistent fire record for Bangladesh, 2000 to today</b><a href="https://kiln-watch-seven.vercel.app">live · code</a></div>
+    <ul><li>Harmonised MODIS + VIIRS satellite fire detections: when the sharper sensor joined in 2012, raw counts jumped ×5.6; the harmonised record moves ×1.01. NASA Space Apps 2026, team Off The Binary.</li></ul>
+  </div>
+  <div class="proj">
+    <div class="row"><b>Bangla ASR: on-device speech recognition</b><a href="https://github.com/isratarna/Bangla-ASR">code</a></div>
+    <ul><li>Exported a 121M-parameter Bangla Conformer-CTC model (incl. dialects) to ONNX (fp32 + int8) and ran it fully offline in the browser (onnxruntime-web PWA) and on Android (sherpa-onnx).</li></ul>
+  </div>
+  <div class="proj">
+    <div class="row"><b>MedGuard AI · ForenTrace</b><a href="https://isratarna.github.io/medguard-ai/">live</a></div>
+    <ul><li><b>MedGuard AI:</b> patient portal, health profile, ward view and dashboards in Bangla + English. React, TypeScript, Tailwind, Three.js, PWA.</li>
+    <li><b>ForenTrace:</b> DNA-based missing-person identification with a bilingual (English, Bangla, Banglish) assistant. React, Express, MySQL, MongoDB vector search, Gemini.</li></ul>
+  </div>
+  <div class="proj">
+    <div class="row"><b>MosqueConnect: mosques, jamaat times and journey planning</b><a href="https://mosqueconnect.austattendance.online/">live · code</a></div>
+    <ul><li>Full-stack bilingual app: 237 API endpoints, 544 backend tests, CI/CD with GitHub Actions and Playwright. React, Laravel, MySQL.</li></ul>
+  </div>
+  <div class="proj">
+    <div class="row"><b>Veil of Regret · AttendSense</b><a href="https://github.com/isratarna/Veil-of-Regret">code</a></div>
+    <ul><li><b>Veil of Regret:</b> a 2D psychological horror game written from scratch in C++ (iGraphics).</li>
+    <li><b>AttendSense:</b> fingerprint attendance; an ESP32 reports scans and a web app marks Present / Late / Absent per course.</li></ul>
+  </div>
+
+  <h2>Skills</h2>
+  <div class="skills">
+    <div><b>Languages</b>Python, TypeScript, JavaScript, C/C++, PHP, SQL</div>
+    <div><b>Web &amp; backend</b>React, Vite, Tailwind, Three.js, FastAPI, Express, Laravel</div>
+    <div><b>AI / ML</b>Fine-tuning, RAG, ONNX, onnxruntime-web, sherpa-onnx, Tesseract OCR, Transformers.js, Gemini API, vector search</div>
+    <div><b>Data</b>MySQL, MongoDB, SQLite, DuckDB, GeoParquet</div>
+    <div><b>Hardware &amp; tools</b>ESP32, Git, GitHub Actions, Playwright, Vercel, GitHub Pages</div>
+  </div>
+
+  <h2>Interests</h2>
+  <div>Trustworthy applied AI (models propose, checkers decide) · Bangla language technology · Formula 1 · Guitar · Music</div>
+</body>
+</html>
