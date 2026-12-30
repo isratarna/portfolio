@@ -89,7 +89,7 @@
   .wins { padding: 14vh var(--pad) 16vh; }
   .win { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: .4rem 4vw; align-items: baseline; padding: 1.6rem 0; border-top: 1px solid #333; }
   .win:last-of-type { border-bottom: 1px solid #333; }
-  .win h3 { font-size: clamp(1.3rem, 2.6vw, 2.3rem); line-height: 1.1; }
+  .win h3 { font-size: clamp(1.15rem, 1.9vw, 1.7rem); line-height: 1.2; }
   .win p { color: var(--soft); max-width: 62ch; }
   .win p b { color: #fff; }
   .win a { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
@@ -235,7 +235,7 @@
     <div class="about-grid">
       <div class="about-text">
         <p>I like making things that have a real use, where I can see for myself that they help someone. That is why I'm drawn to applied work. I'm not trying to come up with new theory. I want to make something new that works in real life.</p>
-        <p>I enjoy both research and development, and the space between them is where I want to be. Right now my research is in Bangla NLP: with my team I'm working on a tool that helps health workers tell measles and dengue apart during a phone call.</p>
+        <p>I enjoy both research and development, and the space between them is where I want to be. Right now my research is in Bangla NLP: with my team I'm working on a research prototype meant to help health workers tell measles and dengue apart during a phone call.</p>
         <p>Outside my classes I explore a lot. I've joined many hackathons as a student, placed in several of them, and learned something from each one. I also do some competitive programming.</p>
       </div>
       <ul class="traits" aria-label="What I'm like to work with">
@@ -250,12 +250,12 @@
 
   <section id="achievements" class="wins">
     <h2 class="reveal">Achievements</h2>
-    <div class="win"><h3>Winner</h3><p><b>ForgeHacks Online 2026</b>, organized by University of Derby, UK. Project: <a href="https://devpost.com/software/zuko-a-privacy-firewall-for-ai-agents" target="_blank" rel="noopener">Zuko</a>, a privacy firewall for AI agents.</p></div>
-    <div class="win"><h3>1st Runner-Up</h3><p><b>Hackathon Segment, AUST CSE Carnival 7.0</b>, 2026. Team Delulu Developers.</p></div>
-    <div class="win"><h3>2nd Runner-Up</h3><p><b>AI Build Hackathon (in memory of Fahim Ahmed), AUST CSE Carnival 8.0</b>, 2026. Team Delulu Developers.</p></div>
-    <div class="win"><h3>Finalist</h3><p><b>Hackathon Competition, BUP CSE Fest 2026</b>, BUP Computer Society (BUP COPC).</p></div>
-    <div class="win"><h3>Top 16 teams</h3><p><b>Inter-University AI Builders Hackathon 2026</b>, Metropolitan University. Out of 1,200+ applicants.</p></div>
-    <div class="win"><h3>Poster presenter</h3><p><b>2nd International Student Research Conference (ISRC) 2026</b>, Dhaka University Research Society. “Real-Time Typed-Decision Triage for Fever–Rash Illness in Bangla: A System-1 (NLP) AI Co-Pilot for Measles–Dengue Differentiation”. About the top 20% of submitted abstracts were accepted.</p></div>
+    <div class="win"><h3>ForgeHacks Online 2026</h3><p><b>Winner.</b> Organized by University of Derby, UK. Project: <a href="https://devpost.com/software/zuko-a-privacy-firewall-for-ai-agents" target="_blank" rel="noopener">Zuko</a>, a privacy firewall for AI agents.</p></div>
+    <div class="win"><h3>AUST CSE Carnival 7.0</h3><p><b>1st Runner-Up.</b> Hackathon Segment, 2026. Team Delulu Developers.</p></div>
+    <div class="win"><h3>AUST CSE Carnival 8.0</h3><p><b>2nd Runner-Up.</b> AI Build Hackathon (in memory of Fahim Ahmed), 2026. Team Delulu Developers.</p></div>
+    <div class="win"><h3>BUP CSE Fest 2026</h3><p><b>Finalist.</b> Hackathon Competition, BUP Computer Society (BUP COPC).</p></div>
+    <div class="win"><h3>Inter-University AI Builders Hackathon 2026</h3><p><b>Top 16 teams.</b> Out of 1,200+ applicants. Metropolitan University.</p></div>
+    <div class="win"><h3>International Student Research Conference (ISRC) 2026</h3><p><b>Poster presenter.</b> 2nd ISRC, Dhaka University Research Society. “Real-Time Typed-Decision Triage for Fever–Rash Illness in Bangla: A System-1 (NLP) AI Co-Pilot for Measles–Dengue Differentiation”. About the top 20% of submitted abstracts were accepted.</p></div>
   </section>
 
   <section id="start" class="pin" data-span="5">
@@ -276,7 +276,7 @@
           <p>Checks whether a Bangladeshi government notice is real, and highlights any number that was changed.</p>
         </a>
         <a class="card" href="https://zuko-lovat.vercel.app" target="_blank" rel="noopener">
-          <div class="shot"><img src="img/zuko.jpg" alt="Zuko home page" loading="lazy"><span class="badge">ForgeHacks 2026 winner</span></div>
+          <div class="shot"><img src="img/zuko.jpg" alt="Zuko home page" loading="lazy"><span class="badge">ForgeHacks 2026</span></div>
           <div class="meta"><h3>Zuko</h3><span>Live</span></div>
           <p>A privacy firewall for AI agents. It masks secrets and enforces action rules in real time.</p>
         </a>
@@ -367,7 +367,7 @@ const WORK = [
   { t: 'Zuko', k: 'Hackathon', r: 'Winner, ForgeHacks Online 2026', img: 'zuko', d: 'A privacy firewall for AI agents that masks secrets and enforces action rules in real time.', s: 'Desktop app for Windows · Browser extension', live: 'https://zuko-lovat.vercel.app', more: ['Devpost', 'https://devpost.com/software/zuko-a-privacy-firewall-for-ai-agents'] },
   { t: 'Night Watch', k: 'Hackathon', r: 'Team of 4, RUET CSE Fest 2K27', d: 'Translates fraud rules written in everyday English into exact condition trees with an LLM, then checks and runs them in deterministic code. It reached 91.8% semantic accuracy on 233 hand-labelled rules.', me: 'the event simulator, 13 hand-checked synthetic test scenarios, and rule-compiler evaluation and prompt fixes.', s: 'Rust · Python · LLM ensemble', code: 'https://github.com/Aalvee-Aarham/night-watch' },
   { t: 'Lemma', k: 'Software', r: 'Solo', img: 'lemma', d: 'Turns lecture slides into notes where every point cites its slide, and re-computes numerical answers with code that never sees the candidate answer. In a small test on an MIT OpenCourseWare course (49 slides), it accounted for every slide as cited or skipped with a reason. A plain LLM chat silently left out 20.', s: 'Python · FastAPI · Next.js · Retrieval-augmented generation', code: gh('Lemma') },
-  { t: 'Offline Bangla Speech Recognition', k: 'Research', r: 'Solo', d: "Converts an existing open 121M-parameter Bangla dialect speech model (by kazalbrur) to run fully offline in a web browser, plus an Android build, so audio never leaves the device. Automated tests compare the browser transcripts with the original model's output.", s: 'Python · ONNX · JavaScript', code: gh('Bangla-ASR') },
+  { t: 'Offline Bangla Speech Recognition', k: 'Research', r: 'Solo', img: 'asr', d: "Converts an existing open 121M-parameter Bangla dialect speech model (by kazalbrur) to run fully offline in a web browser, plus an Android build, so audio never leaves the device. Automated tests compare the browser transcripts with the original model's output.", s: 'Python · ONNX · JavaScript', code: gh('Bangla-ASR') },
   { t: 'ForenTrace', k: 'Software', r: 'Team of 3', img: 'forentrace', d: 'Missing-person identification for police, forensic labs and admins, with a retrieval-based assistant that answers in English, Bangla or Banglish from an approved FAQ and refuses off-topic questions.', me: 'in the assistant: the FAQ knowledge base, text chunking, embeddings and vector index, tuning the similarity threshold on a 20-question set, and tests for Bangla and follow-up questions.', s: 'React · Express · MySQL · MongoDB Atlas Vector Search · Gemini', code: gh('ForenTrace') },
   { t: 'Drishti (দৃষ্টি)', k: 'Software', r: 'With Aalvee Aarham', d: "A voice agent for blind Android users. It takes a spoken request in Bangla or English, works through the phone's apps step by step, and speaks the result. It asks for a spoken “yes” before actions such as sending, calling or paying.", s: 'React Native · TypeScript · Kotlin · Claude API · Speech recognition', code: gh('Drishti') },
   { t: 'Kiln Watch', k: 'Hackathon', r: 'Team, NASA Space Apps Challenge 2026', img: 'kiln', d: 'One consistent satellite fire record from 2000 to today, corrected for changes between NASA sensors.', me: 'Frontend Engineering Lead.', s: 'NASA FIRMS · MODIS + VIIRS', live: 'https://kiln-watch-seven.vercel.app', code: gh('Kiln-Watch') },
