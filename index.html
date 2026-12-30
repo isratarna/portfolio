@@ -52,9 +52,9 @@
   /* hero: the name is drawn in dots on the canvas */
   .hero { position: relative; height: 100svh; min-height: 560px; overflow: clip; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; text-align: center; padding: 0 var(--pad) 6vh; }
   #dust { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .hero h1 { position: absolute; top: 41%; left: 0; right: 0; transform: translateY(-50%); font-size: min(18vw, 25svh); text-transform: uppercase; color: transparent; }
+  .hero h1 { position: absolute; top: 41%; left: 0; right: 0; transform: translateY(-50%); font-size: 11vw; font-weight: 500; color: transparent; }
+  .hero h1 br { display: none; }
   .no-dust .hero h1 { color: #fff; }
-  .hero-top { position: absolute; top: 15vh; left: var(--pad); right: var(--pad); display: flex; justify-content: space-between; font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .12em; color: var(--soft); pointer-events: none; }
   .hero-foot { position: relative; display: flex; flex-direction: column; align-items: center; gap: 1.4rem; }
   .hero-foot p { max-width: 48ch; font-size: clamp(1rem, 1.35vw, 1.2rem); color: #d5d5d5; text-shadow: 0 0 12px #000; }
   .hero-foot p b { color: #fff; }
@@ -79,14 +79,13 @@
   .pin { position: relative; }
   .stage { position: sticky; top: 0; height: 100svh; overflow: clip; }
 
-  .about { padding: 18vh var(--pad) 6vh; }
-  .about h2, .wins h2 { margin-bottom: 6vh; }
-  .about-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 6vh 6vw; align-items: start; }
-  .about-text { display: grid; gap: 1.3rem; max-width: 60ch; font-size: clamp(1.1rem, 1.5vw, 1.35rem); color: #d5d5d5; }
-  .traits li { padding: .85rem 0; border-top: 1px solid #333; font-weight: 600; font-size: 1.05rem; }
-  .traits li:last-child { border-bottom: 1px solid #333; }
+  .about { display: grid; align-content: center; gap: 5vh; padding: 0 var(--pad); }
+  .about p { max-width: 38ch; font-family: var(--display); font-weight: 300; letter-spacing: -.03em; font-size: clamp(1.15rem, min(2.7vw, 4.6svh), 2.6rem); line-height: 1.38; }
+  .about span { opacity: .13; transition: opacity .3s linear; }
+  .about span.lit { opacity: 1; }
 
   .wins { padding: 14vh var(--pad) 16vh; }
+  .wins h2 { margin-bottom: 6vh; }
   .win { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: .4rem 4vw; align-items: baseline; padding: 1.6rem 0; border-top: 1px solid #333; }
   .win:last-of-type { border-bottom: 1px solid #333; }
   .win h3 { font-size: clamp(1.15rem, 1.9vw, 1.7rem); line-height: 1.2; }
@@ -162,8 +161,9 @@
 
   @media (max-width: 760px) {
     .nav nav { display: none; }
-    .hero-top { display: none; }
-    .about-grid, .win { grid-template-columns: minmax(0, 1fr); }
+    .hero h1 { font-size: 21vw; }
+    .hero h1 br { display: inline; }
+    .win { grid-template-columns: minmax(0, 1fr); }
     .panel { grid-template-columns: minmax(0, 1fr); }
     .row summary .k { display: none; }
     .item { grid-template-columns: 1fr; }
@@ -177,6 +177,7 @@
     .pin { height: auto !important; }
     .stage { position: static; height: auto; min-height: 100svh; }
     .start .stage { overflow-x: auto; }
+    .about span { opacity: 1; }
     .track, body::after { animation: none; }
     .reveal { opacity: 1; transform: none; }
   }
@@ -203,10 +204,9 @@
 
   <section class="hero">
     <canvas id="dust" aria-hidden="true"></canvas>
-    <div class="hero-top" aria-hidden="true"><span>CSE student, AUST</span><span>Dhaka, Bangladesh</span></div>
-    <h1>Israt<br>Arna</h1>
+    <h1>Israt <br>Arna</h1>
     <div class="hero-foot">
-      <p>I'm Israt Jahan Arna, a third-year Computer Science student at Ahsanullah University of Science and Technology. I work on applied AI and NLP, and I like making things people can actually use.</p>
+      <p>I study Computer Science at AUST in Dhaka. I do research and build software, mostly around AI and the Bangla language.</p>
       <div class="actions">
         <a class="btn solid" href="#work">See my projects</a>
         <a class="btn" href="#resume">Read my résumé</a>
@@ -230,32 +230,21 @@
     </div>
   </section>
 
-  <section id="about" class="about">
-    <h2 class="reveal">About me</h2>
-    <div class="about-grid">
-      <div class="about-text">
-        <p>I like making things that have a real use, where I can see for myself that they help someone. That is why I'm drawn to applied work. I'm not trying to come up with new theory. I want to make something new that works in real life.</p>
-        <p>I enjoy both research and development, and the space between them is where I want to be. Right now my research is in Bangla NLP: with my team I'm working on a research prototype meant to help health workers tell measles and dengue apart during a phone call.</p>
-        <p>Outside my classes I explore a lot. I've joined many hackathons as a student, placed in several of them, and learned something from each one. I also do some competitive programming.</p>
-      </div>
-      <ul class="traits" aria-label="What I'm like to work with">
-        <li>Determined and hardworking</li>
-        <li>I don't give up easily, even after a setback</li>
-        <li>Honest about what I know and what I don't</li>
-        <li>Always open to learning new things</li>
-        <li>I give my full effort to whatever I take on</li>
-      </ul>
+  <section id="about" class="pin" data-span="2.6">
+    <div class="stage about">
+      <h2>About me</h2>
+      <p data-words>I like making things that have a real use, where I can see for myself that they help someone. I enjoy both research and development, and the space between them is where I want to be. Right now I'm working on Bangla NLP with my team. I don't give up easily, and I know I still have a lot to learn.</p>
     </div>
   </section>
 
   <section id="achievements" class="wins">
     <h2 class="reveal">Achievements</h2>
     <div class="win"><h3>ForgeHacks Online 2026</h3><p><b>Winner.</b> Organized by University of Derby, UK. Project: <a href="https://devpost.com/software/zuko-a-privacy-firewall-for-ai-agents" target="_blank" rel="noopener">Zuko</a>, a privacy firewall for AI agents.</p></div>
+    <div class="win"><h3>International Student Research Conference (ISRC) 2026</h3><p><b>Poster presenter.</b> 2nd ISRC, Dhaka University Research Society. “Real-Time Typed-Decision Triage for Fever–Rash Illness in Bangla: A System-1 (NLP) AI Co-Pilot for Measles–Dengue Differentiation”. About the top 20% of submitted abstracts were accepted.</p></div>
     <div class="win"><h3>AUST CSE Carnival 7.0</h3><p><b>1st Runner-Up.</b> Hackathon Segment, 2026. Team Delulu Developers.</p></div>
     <div class="win"><h3>AUST CSE Carnival 8.0</h3><p><b>2nd Runner-Up.</b> AI Build Hackathon (in memory of Fahim Ahmed), 2026. Team Delulu Developers.</p></div>
     <div class="win"><h3>BUP CSE Fest 2026</h3><p><b>Finalist.</b> Hackathon Competition, BUP Computer Society (BUP COPC).</p></div>
     <div class="win"><h3>Inter-University AI Builders Hackathon 2026</h3><p><b>Top 16 teams.</b> Out of 1,200+ applicants. Metropolitan University.</p></div>
-    <div class="win"><h3>International Student Research Conference (ISRC) 2026</h3><p><b>Poster presenter.</b> 2nd ISRC, Dhaka University Research Society. “Real-Time Typed-Decision Triage for Fever–Rash Illness in Bangla: A System-1 (NLP) AI Co-Pilot for Measles–Dengue Differentiation”. About the top 20% of submitted abstracts were accepted.</p></div>
   </section>
 
   <section id="start" class="pin" data-span="5">
@@ -407,6 +396,10 @@ $$('#rows .row[data-img] summary').forEach(s => {
 // marquees loop seamlessly once the track holds two copies
 $$('.track').forEach(t => t.innerHTML += t.innerHTML);
 
+// about: one span per word, lit as you scroll
+const words = $('[data-words]');
+words.innerHTML = words.textContent.trim().split(/\s+/).map(w => `<span>${w}</span>`).join(' ');
+
 const acts = $$('.pin'), bar = $('.progress');
 function size() { if (!still) acts.forEach(a => a.style.height = a.dataset.span * innerHeight + 'px'); }
 function frame() {
@@ -414,6 +407,7 @@ function frame() {
   if (still) return;
   for (const a of acts) {
     const r = a.getBoundingClientRect(), p = clamp(-r.top / (r.height - innerHeight));
+    if (a.id === 'about') { const n = Math.round(p * 1.25 * words.children.length); [...words.children].forEach((w, i) => w.classList.toggle('lit', i < n)); continue; }
     const rail = $('.rail', a);
     rail.style.transform = `translateX(${-p * Math.max(0, rail.scrollWidth - innerWidth)}px)`;
   }
@@ -438,8 +432,9 @@ function build() {
   const fs = parseFloat(getComputedStyle($('.hero h1')).fontSize) * devicePixelRatio;
   const off = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
   off.canvas.width = w; off.canvas.height = h;
-  off.font = `700 ${fs}px Unbounded, system-ui, sans-serif`; off.textAlign = 'center'; off.textBaseline = 'middle';
-  off.fillText('ISRAT', w / 2, h * .41 - fs / 2); off.fillText('ARNA', w / 2, h * .41 + fs / 2);
+  off.font = `500 ${fs}px Unbounded, system-ui, sans-serif`; off.textAlign = 'center'; off.textBaseline = 'middle';
+  const lines = innerWidth > 760 ? ['Israt Arna'] : ['Israt', 'Arna']; // same breakpoint as the h1's <br>
+  lines.forEach((l, i) => off.fillText(l, w / 2, h * .41 + fs * (i - (lines.length - 1) / 2)));
   const data = off.getImageData(0, 0, w, h).data, step = Math.max(4, Math.round(fs / 34));
   dots = [];
   for (let y = 0; y < h; y += step) for (let x = 0; x < w; x += step) if (data[(y * w + x) * 4 + 3] > 128) dots.push({ hx: x, hy: y, x: x + (Math.random() - .5) * w, y: y + (Math.random() - .5) * h, r: step * .32 });
@@ -461,7 +456,7 @@ const hero = cv.parentElement;
 hero.addEventListener('pointermove', e => { const b = cv.getBoundingClientRect(); mx = (e.clientX - b.left) * devicePixelRatio; my = (e.clientY - b.top) * devicePixelRatio; });
 hero.addEventListener('pointerleave', () => mx = my = -1e4);
 if (still) document.body.classList.add('no-dust');
-else document.fonts.load('700 100px Unbounded').finally(() => { build(); requestAnimationFrame(draw); });
+else document.fonts.load('500 100px Unbounded').finally(() => { build(); requestAnimationFrame(draw); });
 
 addEventListener('resize', () => { size(); frame(); if (!still) build(); });
 addEventListener('scroll', () => requestAnimationFrame(frame), { passive: true });
